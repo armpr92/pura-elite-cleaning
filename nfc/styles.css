@@ -1,0 +1,112 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #d6d6d6;
+  color: #27201a;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.landing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100svh;
+}
+
+.hero {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.hero img {
+  display: block;
+  width: max(200%, calc(100svh * 1366 / 768));
+  height: auto;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 6.6vh, 52px);
+  padding: clamp(32px, 8.4vh, 65px) 15%;
+}
+
+.action {
+  display: grid;
+  min-height: 58px;
+  place-items: center;
+  padding: 10px 14px;
+  background: #e5b64b;
+  color: #27201a;
+  font-size: clamp(16px, 1.8vw, 25px);
+  letter-spacing: .025em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.action:hover,
+.zelle[open] .action {
+  background: #f0c65e;
+}
+
+.actions :focus-visible {
+  outline: 3px solid #27201a;
+  outline-offset: 4px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.zelle-card {
+  margin-top: 12px;
+  padding: 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.zelle-card p {
+  margin: 0 0 12px;
+}
+
+.zelle-card img {
+  display: block;
+  width: min(100%, 350px);
+  height: auto;
+  margin: 0 auto 12px;
+}
+
+.zelle-card a {
+  color: #422779;
+}
+
+@media (max-width: 700px) {
+  .landing {
+    display: block;
+  }
+
+  .hero {
+    position: relative;
+    height: auto;
+    aspect-ratio: 1.55;
+  }
+
+  .hero img {
+    width: 200%;
+  }
+
+  .actions {
+    gap: 12px;
+    padding: 20px 24px 28px;
+  }
+
+  .action {
+    min-height: 48px;
+  }
+}
